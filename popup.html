@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hey AI — Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <span class="logo-icon">🎙️</span>
+      <div>
+        <div class="logo-title">Hey AI</div>
+        <div class="logo-sub">Voice for ChatGPT &amp; Gemini</div>
+      </div>
+    </div>
+    <div class="master-toggle">
+      <label class="toggle" for="masterSwitch">
+        <input type="checkbox" id="masterSwitch" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Status pill -->
+  <div class="status-bar" id="statusBar">
+    <span class="status-dot"></span>
+    <span class="status-text">Listening for "Hey"…</span>
+  </div>
+
+  <!-- Settings cards -->
+  <div class="card">
+    <div class="card-title">🗣️ Language</div>
+    <select id="langSelect">
+      <option value="ta-IN">Tamil + Tanglish (ta-IN)</option>
+      <option value="en-IN">English + Tanglish (en-IN)</option>
+      <option value="en-US">English — US (en-US)</option>
+      <option value="en-GB">English — UK (en-GB)</option>
+      <option value="hi-IN">Hindi (hi-IN)</option>
+    </select>
+    <div class="card-hint">ta-IN recognises both Tamil &amp; English words, then auto-transliterates Tamil script to Tanglish.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱️ Silence Pause</div>
+    <div class="range-row">
+      <input type="range" id="silenceRange" min="800" max="4000" step="100" value="2200">
+      <span class="range-val" id="silenceVal">2.2s</span>
+    </div>
+    <div class="card-hint">How long to wait after you stop speaking before placing text in the input box.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔑 Wake Word</div>
+    <input type="text" id="wakeInput" placeholder="hey" spellcheck="false">
+    <div class="card-hint">Word(s) to wake Hey AI. Default: "hey". Separate multiple with commas.</div>
+  </div>
+
+  <div class="card row-toggle">
+    <div class="card-title">🔔 Audio Chimes</div>
+    <label class="toggle" for="chimesSwitch">
+      <input type="checkbox" id="chimesSwitch" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Voice shortcuts reference -->
+  <div class="card shortcuts">
+    <div class="card-title">⌨️ Voice Commands</div>
+    <div class="shortcut-grid">
+      <span class="key">"Hey"</span><span class="desc">Wake up</span>
+      <span class="key">"Cancel"</span><span class="desc">Abort dictation</span>
+      <span class="key">"Stop"</span><span class="desc">Stop AI generating</span>
+      <span class="key">"Venaam"</span><span class="desc">Cancel (Tanglish)</span>
+      <span class="key">Alt + Space</span><span class="desc">Toggle from keyboard</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Hey AI v3.0</span>
+    <span>·</span>
+    <span>Settings saved per site</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
