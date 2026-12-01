@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Hey AI — Voice Assistant for ChatGPT & Gemini",
+  "version": "3.0.0",
+  "description": "Say \"Hey\" from anywhere in the room to dictate prompts into ChatGPT or Gemini in English or Tanglish. Reviews in the input box — you press Enter to send.",
+  "permissions": ["scripting", "activeTab"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
